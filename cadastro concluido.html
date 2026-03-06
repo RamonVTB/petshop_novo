@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro Concluído | PetCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+
+background:white;
+padding:40px;
+border-radius:15px;
+width:380px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.info{
+margin-bottom:10px;
+font-size:15px;
+}
+
+button{
+
+margin-top:15px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+
+}
+
+.btn1{
+background:#ff6b6b;
+color:white;
+}
+
+.btn2{
+background:#333;
+color:white;
+}
+
+button:hover{
+opacity:.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🐾 Cadastro Realizado!</h2>
+
+<div class="info"><strong>Tutor:</strong> <span id="tutor"></span></div>
+<div class="info"><strong>Pet:</strong> <span id="pet"></span></div>
+<div class="info"><strong>Tipo:</strong> <span id="tipo"></span></div>
+<div class="info"><strong>Telefone:</strong> <span id="telefone"></span></div>
+
+<button class="btn1" onclick="novo()">Cadastrar Outro Pet</button>
+
+<button class="btn2" onclick="inicio()">Voltar ao Início</button>
+
+</div>
+
+<script>
+
+const dados = JSON.parse(localStorage.getItem("petCadastro"));
+
+tutor.innerText = dados.tutor;
+pet.innerText = dados.pet;
+tipo.innerText = dados.tipo;
+telefone.innerText = dados.telefone;
+
+function novo(){
+window.location="cadastro.html";
+}
+
+function inicio(){
+window.location="index.html";
+}
+
+</script>
+
+</body>
+</html>

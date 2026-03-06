@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro de Pet | PetCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6fb;
+}
+
+/* NAVBAR */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+color:#ff6b6b;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:600px;
+margin:60px auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.container h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#ff6b6b;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff4b4b;
+}
+
+/* LISTA DE PETS */
+
+.lista{
+margin-top:30px;
+}
+
+.card{
+background:#fafafa;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+border:1px solid #eee;
+}
+
+.card strong{
+color:#444;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:600px){
+
+.container{
+margin:30px 20px;
+padding:25px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🐾 PetCare</div>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="cadastro.html">Cadastrar Pet</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<h2>Cadastro de Pet</h2>
+
+<form id="formCadastro">
+
+<input type="text" id="tutor" placeholder="Nome do Tutor" required>
+
+<input type="text" id="pet" placeholder="Nome do Pet" required>
+
+<select id="tipo">
+<option>Cachorro</option>
+<option>Gato</option>
+<option>Pássaro</option>
+<option>Outro</option>
+</select>
+
+<input type="tel" id="telefone" placeholder="Telefone">
+
+<button type="submit">Cadastrar Pet</button>
+
+</form>
+
+<div class="lista" id="listaPets"></div>
+
+</div>
+
+<script>
+
+let pets = JSON.parse(localStorage.getItem("pets")) || [];
+
+const lista = document.getElementById("listaPets");
+
+function mostrarPets(){
+
+lista.innerHTML="";
+
+pets.forEach(pet=>{
+
+lista.innerHTML+=`
+<div class="card">
+<strong>Tutor:</strong> ${pet.tutor}<br>
+<strong>Pet:</strong> ${pet.pet}<br>
+<strong>Tipo:</strong> ${pet.tipo}<br>
+<strong>Telefone:</strong> ${pet.telefone}
+</div>
+`;
+
+});
+
+}
+
+mostrarPets();
+
+document.getElementById("formCadastro").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const novoPet={
+tutor:tutor.value,
+pet:pet.value,
+tipo:tipo.value,
+telefone:telefone.value
+};
+
+pets.push(novoPet);
+
+localStorage.setItem("pets",JSON.stringify(pets));
+localStorage.setItem("petCadastro",JSON.stringify(novoPet));
+
+window.location="cadastro_concluido.html";
+
+});
+
+</script>
+
+</body>
+</html>
